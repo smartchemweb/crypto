@@ -1,0 +1,98 @@
+:root{
+  --bg-1:#050510; --bg-2:#0f1220;
+  --card-bg: rgba(255,255,255,0.02);
+  --glass-border: rgba(255,255,255,0.04);
+  --accent1:#7c3aed; /* purple */
+  --accent2:#06b6d4; /* cyan */
+  --accent3:#f472b6; /* pink */
+  --muted: rgba(230,238,248,0.55);
+  --text: #e6eef8;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:
+  radial-gradient(800px 400px at 10% 10%, rgba(124,58,237,0.06), transparent),
+  radial-gradient(600px 300px at 90% 90%, rgba(6,182,212,0.04), transparent),
+  linear-gradient(180deg,var(--bg-1),var(--bg-2));
+color:var(--text);-webkit-font-smoothing:antialiased;overflow-y:auto}
+a{color:inherit;text-decoration:none}
+
+/* Container layout - mobile-first */
+.container{max-width:980px;margin:18px auto;padding:16px;display:grid;grid-template-columns:1fr;gap:14px}
+
+/* Cards */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--glass-border); border-radius:14px; padding:14px; backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px rgba(2,6,23,0.6); position:relative; overflow:hidden}
+
+/* Header */
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex;align-items:center;justify-content:center;color:#051124;font-weight:800;box-shadow:0 8px 24px rgba(92,33,168,0.14)}
+.header-card .muted{color:var(--muted);margin-top:6px}
+.smoke{position:absolute;inset:auto  -30% -30% auto;width:380px;height:380px;border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, rgba(124,58,237,0.08), transparent 20%),
+             radial-gradient(circle at 70% 70%, rgba(6,182,212,0.06), transparent 30%);
+  filter: blur(28px);opacity:0.9;transform:translate(8px,8px);pointer-events:none}
+
+/* Form */
+.form-card .field{margin-bottom:10px}
+.lab{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.input-wrap{position:relative;border-radius:10px;overflow:hidden}
+.input-wrap input{width:100%;padding:12px 14px;border-radius:10px;border:none;background:transparent;color:var(--text);
+  outline:none;font-size:15px}
+.input-wrap .ripple{position:absolute;inset:0;border-radius:10px;pointer-events:none}
+
+/* segmented toggles */
+.toggles{display:flex;gap:10px;margin-top:8px}
+.toggle{flex:1}
+.seg{display:flex;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));border-radius:10px;padding:6px;border:1px solid rgba(255,255,255,0.02)}
+.seg-btn{flex:1;padding:8px;border-radius:8px;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:13px}
+.seg-btn.on{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#051124;box-shadow:0 8px 20px rgba(6,182,212,0.06);transform:translateY(-2px)}
+
+/* buttons */
+.actions{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;padding:12px;border-radius:12px;border:none;font-weight:800;font-size:15px;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent3));color:#051124;box-shadow:0 12px 30px rgba(124,58,237,0.12)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+/* Results */
+.result-head{display:flex;justify-content:space-between;align-items:flex-start}
+.pred{font-weight:900;font-size:16px;color:var(--accent2)}
+.prob-bars{display:flex;gap:8px;margin-top:12px}
+.bar{flex:1;height:14px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent1));transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+.score-row{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:13px}
+.steps{margin-top:12px;display:grid;gap:8px}
+.steps .step{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:10px;border-radius:8px;font-size:13px;color:var(--muted)}
+
+/* progress */
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-top:12px}
+.progress{flex:1;height:8px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent3),var(--accent1));transition:width .6s cubic-bezier(.2,.9,.2,1)}
+.muted.small{font-size:12px;color:var(--muted)}
+
+/* confetti container */
+.confetti{position:relative;height:1px;pointer-events:none}
+
+/* small screens adjustments */
+@media (max-width:720px){
+  .container{padding:12px;gap:10px}
+  .logo{width:48px;height:48px}
+  .smoke{width:300px;height:300px;filter:blur(22px)}
+  .pred{font-size:14px}
+}
+
+/* 10 subtle effects list (implemented via CSS/animation):
+   1) smoke blur (div .smoke)
+   2) gradient background (root radial gradients)
+   3) glass blur on cards (backdrop-filter)
+   4) shadow lift on 'on' seg-btn (transform translateY)
+   5) fill bars animated (transition:width)
+   6) progress bar animated (transition)
+   7) input ripple (we'll control via JS on touch/click)
+   8) soft color pulses via CSS variables (could be toggled by JS)
+   9) subtle inner glow on inputs (via box-shadow through JS)
+   10) confetti visual via DOM elements from JS
+*/

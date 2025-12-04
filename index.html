@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Liquidity-hunt Predictor — Mobile Friendly</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    Files:
+      - index.html  (this file)
+      - styles.css  (styles)
+      - app.js      (logic)
+    Open index.html in browser (mobile preferred).
+  -->
+  <div id="app">
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <header class="card header-card">
+        <div class="brand">
+          <div class="logo">LH</div>
+          <div>
+            <h1>Liquidity-hunt Predictor</h1>
+            <p class="muted">Nhập dữ liệu — xem bên nào có khả năng bị săn liq hơn</p>
+          </div>
+        </div>
+        <div class="smoke" aria-hidden="true"></div>
+      </header>
+
+      <main class="card form-card">
+        <form id="form" autocomplete="off" novalidate>
+          <label class="field">
+            <span class="lab">Giá hiện tại</span>
+            <div class="input-wrap">
+              <input id="current_price" inputmode="decimal" pattern="[0-9,.]*" placeholder="Ví dụ: 60000" />
+              <span class="ripple" aria-hidden="true"></span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="lab">Giá cột liq - DƯỚI (để trống nếu không có)</span>
+            <div class="input-wrap">
+              <input id="liq_price_down" inputmode="decimal" placeholder="Ví dụ: 59800" />
+              <span class="ripple" aria-hidden="true"></span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="lab">Giá cột liq - TRÊN (để trống nếu không có)</span>
+            <div class="input-wrap">
+              <input id="liq_price_up" inputmode="decimal" placeholder="Ví dụ: 60350" />
+              <span class="ripple" aria-hidden="true"></span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="lab">Tổng liq ở DƯỚI (USD)</span>
+            <div class="input-wrap">
+              <input id="liq_total_down" inputmode="numeric" placeholder="Ví dụ: 1200000" />
+              <span class="ripple" aria-hidden="true"></span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="lab">Tổng liq ở TRÊN (USD)</span>
+            <div class="input-wrap">
+              <input id="liq_total_up" inputmode="numeric" placeholder="Ví dụ: 800000" />
+              <span class="ripple" aria-hidden="true"></span>
+            </div>
+          </label>
+
+          <div class="toggles">
+            <div class="toggle">
+              <span class="lab">OI trend</span>
+              <div class="seg" id="oiBtns">
+                <button type="button" class="seg-btn" data-val="1">1 (tăng)</button>
+                <button type="button" class="seg-btn on" data-val="0">0 (giảm/flat)</button>
+              </div>
+            </div>
+
+            <div class="toggle">
+              <span class="lab">Funding trend</span>
+              <div class="seg" id="fundBtns">
+                <button type="button" class="seg-btn" data-val="0">0 (bớt dương / many shorts)</button>
+                <button type="button" class="seg-btn on" data-val="1">1 (tăng / many longs)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="goBtn" class="btn primary" type="button">Tính & Predict</button>
+            <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+          </div>
+
+        </form>
+      </main>
+
+      <aside class="card result-card">
+        <div class="result-head">
+          <div>
+            <strong>Kết quả & phân tích</strong>
+            <div class="muted small">Chi tiết tính toán và tỉ lệ</div>
+          </div>
+          <div class="pred" id="predictionBig">—</div>
+        </div>
+
+        <div class="prob-bars">
+          <div class="bar">
+            <div class="fill" id="barDown" aria-hidden="true"></div>
+          </div>
+          <div class="bar">
+            <div class="fill" id="barUp" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="score-row">
+          <div>DƯỚI: <span id="pdText">—</span></div>
+          <div>TRÊN: <span id="puText">—</span></div>
+        </div>
+
+        <div id="steps" class="steps" aria-live="polite"></div>
+
+        <div class="progress-wrap">
+          <div class="progress" id="progress"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="muted small" id="status">Ready</div>
+        </div>
+
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
